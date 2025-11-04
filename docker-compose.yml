@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  php-app:
+    build:
+      context: . 
+      dockerfile: docker/php/Dockerfile 
+    container_name: rezerwacje-app
+    ports:
+      - "8000:80" 
+    volumes:
+      - .:/var/www/html 
+    depends_on:
+      - db 
+    networks:
+      - app-network
+
+  db:
+    image: mysql:8.0
+    container_name: rezerwacje-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_secret
+      MYSQL_DATABASE: restaurant_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password_secret
+    ports:
+      - "3306:3306" 
+    volumes:
+      - db_data:/var/lib/mysql 
+      - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql 
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+
+volumes:
+  db_data:

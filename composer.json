@@ -1,0 +1,17 @@
+{
+    "name": "patryk-czyzkowski/rezerwacje-restauracja",
+    "description": "System rezerwacji dla restauracji - projekt portfolio.",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Patryk Czyzkowski",
+            "email": "patryk.czyzkowski@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {}
+}
